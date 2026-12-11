@@ -1,762 +1,1242 @@
- <!DOCTYPE html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ankur Singh => FullStack Software Developer</title>
+    <title>Ankur Singh — Senior Full Stack & Angular Architect</title>
+    <meta name="description" content="Senior Full Stack Software Developer & Technical Lead specializing in Angular (v18-v22), Node.js, and Enterprise Web Systems.">
+
+    <!-- OpenGraph / Social Sharing -->
+    <meta property="og:title" content="Ankur Singh — Senior Full Stack & Angular Architect">
+    <meta property="og:description" content="Full-Stack Technical Lead & Senior Software Architect with 11+ years of experience across Census India, GAIL India, and enterprise platforms.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ankursinghagra.github.io/">
+
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" type="text/css" href="css/master.css">
-    <link href="https://fonts.googleapis.com/css?family=Lato|Roboto" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="assets/%40mdi/font%402.0.46/css/materialdesignicons.min.css" rel="stylesheet">
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #121216;
+            --bg-card: #18181b;
+            --bg-card-hover: #1f1f23;
+            --border-color: #27272a;
+            --border-hover: #3f3f46;
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --emerald: #10b981;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .light {
+            --bg-primary: #fafafa;
+            --bg-secondary: #f4f4f5;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f4f4f5;
+            --border-color: #e4e4e7;
+            --border-hover: #d4d4d8;
+            --text-primary: #09090b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --accent-glow: rgba(99, 102, 241, 0.1);
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --emerald: #059669;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+            scroll-padding-top: 90px;
+        }
+
+        html {
+            scroll-padding-top: 90px;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+            transform: translateZ(0);
+        }
+
+        .light header {
+            background: rgba(250, 250, 250, 0.85);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0 2rem 0;
+        }
+
+        /* Hero / Hello Section */
+        .hero {
+            padding-top: 9rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--emerald);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            filter: grayscale(15%);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover {
+            filter: grayscale(0%);
+            border-color: var(--border-hover);
+        }
+
+        /* Gamified Resume Spotlight Banner */
+        .gamified-banner {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.08) 100%);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .gamified-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .gamified-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gamified-info h3 i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .gamified-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .gamified-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+            border-radius: 4px;
+            border: 1px solid var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .light .gamified-banner {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(5, 150, 105, 0.05) 100%);
+        }
+
+        /* Section Titles */
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .bento-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .col-span-4 { grid-column: span 4; }
+        .col-span-8 { grid-column: span 8; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-12 { grid-column: span 12; }
+
+        @media (max-width: 968px) {
+            .col-span-4, .col-span-8, .col-span-6 {
+                grid-column: span 12;
+            }
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.7rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* Projects Masonry Grid */
+        .projects-grid {
+            columns: 3 320px;
+            column-gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+            will-change: transform;
+        }
+
+        .project-card:nth-child(1) .project-img-container { height: 220px; }
+        .project-card:nth-child(2) .project-img-container { height: 160px; }
+        .project-card:nth-child(3) .project-img-container { height: 200px; }
+        .project-card:nth-child(4) .project-img-container { height: 180px; }
+        .project-card:nth-child(5) .project-img-container { height: 240px; }
+        .project-card:nth-child(6) .project-img-container { height: 150px; }
+        .project-card:nth-child(7) .project-img-container { height: 210px; }
+        .project-card:nth-child(8) .project-img-container { height: 170px; }
+        .project-card:nth-child(9) .project-img-container { height: 190px; }
+        .project-card:nth-child(10) .project-img-container { height: 230px; }
+
+        .project-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.2);
+        }
+
+        .project-img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-role {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover {
+            border-color: var(--border-hover);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: 99px;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-tech {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hover);
+            color: var(--text-primary);
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--emerald);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 0 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 6rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
 </head>
-<body >
+<body>
 
-<div class="hovering_btn">
-
-    <button class="container-toggle" aria-label="Toggle color mode" title="Toggle color mode">
-        <div class="sun visible">
-        </div>
-        <div class="moon">
-          <div class="star"></div>
-          <div class="star small"></div>
-        </div>
-    </button>
-</div>
-
-<header class="header">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-3 col-xs-8 slideInLeft">
-                <div class="logo">
-                    <span class="point">Ankur Singh</span>
-                </div>
-            </div>
-            <div class="col-md-9 hidden-sm hidden-xs slideInRight">
-                <div class="main-menu">
-                    <ul class="list-inline">
-                        <li><a href="#hello">Hello</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#education">Education</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
-                        <li><a href="#feedback">Feedback</a></li>
-                        <li><a href="#contact">Contact me</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-xs-4 hidden-lg hidden-md slideInRight">
-                <div class="mobile-btn">
-                    <span><i class="mdi mdi-menu" aria-hidden="true"></i></span>
-                </div>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-dot"></div>
+                Ankur Singh
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="mdi mdi-weather-sunny" id="themeIcon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="mdi mdi-menu"></i>
+                </button>
             </div>
         </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero reveal" id="about">
+            <div class="hero-grid">
+                <div>
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        Available for Senior Architecture & Leadership Roles
+                    </div>
+                    <h1>Architecting <span>Robust</span> Web Systems & Modern Angular Apps.</h1>
+                    <p>Full-Stack Technical Lead and Senior Software Architect with 11+ years of experience designing, scaling, and delivering mission-critical enterprise platforms and national-scale government portals (Census India, GAIL India).</p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="mdi mdi-email-outline"></i> Get in Touch
+                        </a>
+                        <a href="resume/AnkurSingh_2027_jan.pdf" target="_blank" class="btn btn-secondary">
+                            <i class="mdi mdi-file-document-outline"></i> Download CV
+                        </a>
+                    </div>
+
+                    <!-- Gamified Resume Spotlight Banner -->
+                    <div class="gamified-banner">
+                        <div class="gamified-info">
+                            <h3>
+                                <i class="mdi mdi-gamepad-variant"></i>
+                                Playable Gamified Resume
+                                <span class="gamified-badge">Under Construction</span>
+                            </h3>
+                            <p>Explore an experimental interactive, game-based version of my career journey and projects.</p>
+                        </div>
+                        <a href="https://ankursinghagra.github.io/gamified_resume/" target="_blank" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">
+                            <i class="mdi mdi-open-in-new"></i> Launch Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://avatars.githubusercontent.com/u/1056244?v=4" alt="Ankur Singh" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Skills Section -->
+        <section id="skills" class="reveal">
+            <div class="section-header">
+                <h2>Technical Expertise</h2>
+                <p>Core competencies built over 11+ years of enterprise software architecture.</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card col-span-8">
+                    <div class="card-icon"><i class="mdi mdi-code-braces"></i></div>
+                    <h3 class="card-title">Frontend & Mobile Architecture</h3>
+                    <p class="card-text">Deep mastery of Angular (v4–v22), TypeScript, RxJS, NgRx, Angular Material, TailwindCSS, HTML5 Canvas, and hybrid mobile development with Ionic/Cordova.</p>
+                    <div class="tags-container">
+                        <span class="tag">Angular 18-22</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">RxJS</span>
+                        <span class="tag">Angular Material</span>
+                        <span class="tag">Ionic / Cordova</span>
+                        <span class="tag">TailwindCSS</span>
+                    </div>
+                </div>
+                <div class="bento-card col-span-4">
+                    <div class="card-icon"><i class="mdi mdi-server"></i></div>
+                    <h3 class="card-title">Backend & Real-Time</h3>
+                    <p class="card-text">Building resilient APIs, microservices, and real-time backend systems with Node.js, Express.js, NestJS, WebSockets, and PHP frameworks.</p>
+                    <div class="tags-container">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">NestJS</span>
+                        <span class="tag">WebSockets</span>
+                        <span class="tag">PHP / Laravel</span>
+                    </div>
+                </div>
+                <div class="bento-card col-span-6">
+                    <div class="card-icon"><i class="mdi mdi-database"></i></div>
+                    <h3 class="card-title">Databases & Cloud Infra</h3>
+                    <p class="card-text">Extensive experience designing schemas and managing relational and NoSQL databases, caching layers, and AWS cloud architectures.</p>
+                    <div class="tags-container">
+                        <span class="tag">Oracle DB</span>
+                        <span class="tag">MySQL / PostgreSQL</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">AWS (EC2, S3, RDS, VPC)</span>
+                    </div>
+                </div>
+                <div class="bento-card col-span-6">
+                    <div class="card-icon"><i class="mdi mdi-gamepad-variant"></i></div>
+                    <h3 class="card-title">DevOps & Leadership</h3>
+                    <p class="card-text">Leading engineering teams, establishing CI/CD pipelines, containerized Docker environments, unit testing, and agile architecture reviews.</p>
+                    <div class="tags-container">
+                        <span class="tag">Docker</span>
+                        <span class="tag">CI/CD Pipelines</span>
+                        <span class="tag">Linux / Ubuntu</span>
+                        <span class="tag">Team Mentorship</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All 10 Projects Section (From updated resume.md) -->
+        <section id="projects" class="reveal">
+            <div class="section-header">
+                <h2>Featured Projects & Case Studies</h2>
+                <p>All enterprise portals, platforms, and applications from professional track record.</p>
+            </div>
+            <div class="projects-grid">
+                <!-- 1 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-1.jpg" alt="Census India" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Census India (CMS Computers)</div>
+                        <h3 class="project-title">National Data Collection & Management Portal</h3>
+                        <p class="project-desc">Modernized a large-scale government portal by eliminating legacy frontend bottlenecks, developing administrative workflows, and integrating Node.js REST APIs with Oracle DB.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">Oracle DB</span>
+                            <span class="tag">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-2.jpg" alt="CNGMitra" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">GAIL India (Infoneo Technologies)</div>
+                        <h3 class="project-title">CNGMitra — Mobile & Station Operations</h3>
+                        <p class="project-desc">Hybrid mobile/web platform & Node.js backend supporting live station availability, payment routing, attendant access, structured logging, and retryable offline sync.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">Cordova</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Redis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-3.jpg" alt="GAIL Intranet" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">GAIL India Enterprise</div>
+                        <h3 class="project-title">GAIL Intranet — Internal Platform</h3>
+                        <p class="project-desc">Engineered a secure multi-tenant enterprise intranet featuring RBAC, OAuth/SSO integration, approval workflow engines, audit trails, and background ETL jobs.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-4.jpg" alt="Optimus SCORM" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">G-Cube Pvt. Ltd.</div>
+                        <h3 class="project-title">Optimus — SCORM Authoring Platform</h3>
+                        <p class="project-desc">Developed a dynamic web portal and automated export pipeline generating SCORM-compliant packages directly from CMS entries with localization and templated styling.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">AWS S3</span>
+                            <span class="tag">Job Queue</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-5.jpg" alt="SCB Simulation" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Global Client Deployment</div>
+                        <h3 class="project-title">SCB — Business Banking Simulation</h3>
+                        <p class="project-desc">Built a real-time multiplayer banking decision simulator with asynchronous rounds, persistent leaderboards, admin analytics, and secure AWS autoscaling deployment.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">WebSockets</span>
+                            <span class="tag">AWS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-6.jpg" alt="Takeda Axceed" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Enterprise L&D Client</div>
+                        <h3 class="project-title">Takeda Axceed — Gamified LXP</h3>
+                        <p class="project-desc">Created a gamified learning experience platform featuring scheduled weekly modules, progression tracking, assessments, and L&D analytics dashboards.</p>
+                        <div class="tags-container">
+                            <span class="tag">PHP</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">AWS</span>
+                            <span class="tag">SCORM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-7.jpg" alt="RBS Training" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Corporate Client</div>
+                        <h3 class="project-title">RBS — Employee Training Portal</h3>
+                        <p class="project-desc">Contributed to a multi-tenant corporate training portal featuring live multiplayer learning sessions, real-time scoring, cohort management tools, and health monitoring.</p>
+                        <div class="tags-container">
+                            <span class="tag">PHP</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">Bootstrap</span>
+                            <span class="tag">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-8.jpg" alt="AMA Learning" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Corporate Learning</div>
+                        <h3 class="project-title">AMA — Gamified Corporate Learning</h3>
+                        <p class="project-desc">Owned architecture for an employee learning portal with point systems, leaderboards, user lifecycle workflows, privacy-aware logging, and analytics reporting.</p>
+                        <div class="tags-container">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/portfolio-1.jpg" alt="Security Employee" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">Workforce Management</div>
+                        <h3 class="project-title">Security Employee — Management & Mobile Apps</h3>
+                        <p class="project-desc">Delivered a unified workforce suite comprising an admin web portal (rostering, expenses, invoicing) and two Android apps for guards with offline check-ins and GPS verification.</p>
+                        <div class="tags-container">
+                            <span class="tag">PHP</span>
+                            <span class="tag">CodeIgniter</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">Cordova</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="media/portfolio-images/180nutri_preview.png" alt="180 Nutrition" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-role">eCommerce Client</div>
+                        <h3 class="project-title">180 Nutrition — WordPress & WooCommerce</h3>
+                        <p class="project-desc">Converted custom PSD designs into a responsive WordPress + WooCommerce storefront with payment gateway integrations, shipping rules, SEO optimization, and global CDN caching.</p>
+                        <div class="tags-container">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">CDN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="reveal">
+            <div class="section-header">
+                <h2>Professional Experience</h2>
+                <p>Track record of leadership and technical excellence across industry leaders.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Senior Application Developer</div>
+                            <div class="timeline-company">CENSUS INDIA — Civil Registration System (via CMS Computers)</div>
+                        </div>
+                        <div class="timeline-date">June 2026 - Present</div>
+                    </div>
+                    <p class="timeline-desc">Engineered core admin modules and hierarchy screens. Restructured global styling and chunking, reducing production bundle sizes by ~88% (50.72 MB to 5.96 MB). Modernized legacy frontend architecture and resolved Oracle DB bottlenecks.</p>
+                    <div class="timeline-tech">Tech: Angular, Node.js, Oracle DB, TypeScript, Redux</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Technical Lead / Full-Stack Developer</div>
+                            <div class="timeline-company">GAIL INDIA (via INFONEO Technologies)</div>
+                        </div>
+                        <div class="timeline-date">Nov 2024 - Dec 2025</div>
+                    </div>
+                    <p class="timeline-desc">Led frontend engineering in building scalable enterprise web and hybrid mobile applications. Architected CNGMitra and GAIL Intranet with RBAC, SSO, payment routing, and offline sync.</p>
+                    <div class="timeline-tech">Tech: Angular, Node.js, Cordova, MySQL, MongoDB, Redis, AWS</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Game Development Expert</div>
+                            <div class="timeline-company">INGENUITY GAMING</div>
+                        </div>
+                        <div class="timeline-date">Nov 2022 - Sep 2023</div>
+                    </div>
+                    <p class="timeline-desc">Engineered interactive, high-frame-rate browser games and web applications utilizing HTML5 Canvas and modular JavaScript/TypeScript architectures.</p>
+                    <div class="timeline-tech">Tech: JavaScript, TypeScript, HTML5 Canvas, Node.js, Angular, AWS</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Senior Software Developer</div>
+                            <div class="timeline-company">G-CUBE PVT LTD</div>
+                        </div>
+                        <div class="timeline-date">Oct 2019 - Oct 2022</div>
+                    </div>
+                    <p class="timeline-desc">Architected and maintained Optimus, a flagship SCORM-compliant e-learning authoring and automation framework. Delivered multi-tenant corporate learning portals for SCB, Takeda, RBS, and AMA.</p>
+                    <div class="timeline-tech">Tech: Angular, Node.js, PHP, MySQL, MongoDB, AWS</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-role">Senior Software Developer</div>
+                            <div class="timeline-company">AAA ONLINE SERVICES</div>
+                        </div>
+                        <div class="timeline-date">Aug 2016 - Oct 2019</div>
+                    </div>
+                    <p class="timeline-desc">Authored SRS requirement documents and structured end-to-end architectures. Delivered custom eCommerce, workforce management, and mobile platforms including 180 Nutrition Australia.</p>
+                    <div class="timeline-tech">Tech: PHP, CodeIgniter 3, WordPress, Angular, Node.js, MySQL, AWS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="reveal">
+            <div class="contact-card">
+                <h2>Let's build something exceptional together.</h2>
+                <p>Have an ambitious project or an engineering leadership role? Reach out directly.</p>
+                <div class="contact-links">
+                    <a href="mailto:ankursinghagra@gmail.com" class="social-link" title="Email"><i class="mdi mdi-email-outline"></i></a>
+                    <a href="https://www.linkedin.com/in/ankursinghagra" target="_blank" class="social-link" title="LinkedIn"><i class="mdi mdi-linkedin"></i></a>
+                    <a href="https://github.com/ankursinghagra" target="_blank" class="social-link" title="GitHub"><i class="mdi mdi-github-circle"></i></a>
+                    <a href="https://twitter.com/ankursinghagra" target="_blank" class="social-link" title="Twitter"><i class="mdi mdi-twitter"></i></a>
+                    <a href="https://stackoverflow.com/users/4063425/ankur-singh" target="_blank" class="social-link" title="StackOverflow"><i class="mdi mdi-stackoverflow"></i></a>
+                    <a href="tel:+918800760460" class="social-link" title="Phone"><i class="mdi mdi-phone-outline"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="mdi mdi-check-circle"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
     </div>
-</header>
 
-<!-- Mobile menu -->
-<div class="mob-menu-wrapper hidden-md hidden-lg">
-    <div class="close-mob-menu">
-        <span><i class="mdi mdi-close" aria-hidden="true"></i></span>
-    </div>
-    <div class="mobile-menu">
-        <ul>
-            <li><a href="#hello">Hello</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#feedback">Feedback</a></li>
-            <li><a href="#contact">Contact me</a></li>
-        </ul>
-    </div>
-</div>
-<!-- Mobile menu -->
-
-<section id="hello" class="section">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6 about-img-wrap">
-                <div class="about-img wow slideInRight">
-                    <img src="media/hello-section/image.jpg" alt="" class="img-responsive">
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="about-me wow slideInLeft">
-                    <div class="about-me-title">
-                        <h1><span class="point">I am Ankur Singh</span></h1>
-                    </div>
-                    <div class="about-me-text">
-                        <div class="opacity-box">
-                            <p>I am a Fullstack Software Developer located in Noida, Uttar Pradesh, India. I currently work as a Fullstack Software Developer. I am looking to take on more work and to increase my skills.</p>
-                        </div>
-                    </div>
-                    <div class="about-me-info">
-                        <p>
-                            <span class="span-title">Phone</span>
-                            <span>+91-8800-760-460</span>
-                        </p>
-                        <p>
-                            <span class="span-title">Email</span>
-                            <span>ankursinghagra@gmail.com</span>
-                        </p>
-                        <p>
-                            <span class="span-title">Address</span>
-                            <span>Agra, Uttar Pradesh, Agra</span>
-                        </p>
-                        <p>
-                            <span class="span-title">Social</span>
-                            <span class="span-icons">
-                                <a target="_blank" href="https://twitter.com/ankursinghagra" class="mdi fonts-icons mdi-twitter"></a>
-                                <a target="_blank" href="https://www.linkedin.com/in/ankursinghagra" class="mdi fonts-icons mdi-linkedin"></a>
-                                <a target="_blank" href="https://stackoverflow.com/users/4063425/ankur-singh" class="mdi fonts-icons mdi-stackoverflow"></a>
-                                <a target="_blank" href="https://github.com/ankursinghagra" class="mdi fonts-icons mdi-github-circle"></a>
-                            </span>
-                        </p>
-                    </div>
-                    <div class="about-btns">
-                        <a data-toggle="modal" data-target="#contact-modal" href="#" class="site-btn">Contact me</a>
-                        <a href="resume/AnkurSingh_2027_jan.pdf" target="_blank" class="site-btn gray-btn">Download cv</a>
-                    </div>
-                </div>
-            </div>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ankur Singh. Built with precision & high craft.</p>
         </div>
-    </div>
-</section>
+    </footer>
 
-<section id="skills" class="section">
-    <div class="container">
-        <div class="row wave-bg">
-            <div class="zigzag wow slideInLeft">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="col-md-4 wow slideInLeft">
-                <div class="section-sidebar">
-                    <h2><span class="point">Skills</span></h2>
-                    <div class="opacity-box">
-                        <p>I am inspired by creating great work with people who are as passionate as I am about building something awesome.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="row">
-                    <div class="col-md-6 wow zoomIn">
-                        <div class="advantages-box">
-                            <h4>Web Development</h4>
-                            <div class="opacity-box">
-                                <p>JavaScript, TypeScript, PHP, Node.js, MySql, MongoDB, Redis, PostgreSQL.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 wow zoomIn">
-                        <div class="advantages-box">
-                            <h4>Frontend Development</h4>
-                            <div class="opacity-box">
-                                <p>Angular, Bootstrap, TailwindCss, HTML, CSS, LESS, SASS.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 wow zoomIn">
-                        <div class="advantages-box">
-                            <h4>Frameworks</h4>
-                            <div class="opacity-box">
-                                <p>NestJS, Codeigniter, Wordpress, Laravel, Opencart</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 wow zoomIn">
-                        <div class="advantages-box">
-                            <h4>Mobile App Development</h4>
-                            <div class="opacity-box">
-                                <p>Cordova, Ionic.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+        });
 
-<section id="experience" class="section">
-    <div class="container">
-        <div class="row wave-bg">
-            <div class="zigzag wow slideInLeft">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                       <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="col-md-4 wow slideInLeft">
-                <div class="section-sidebar">
-                    <h2><span class="point">Experience</span></h2>
-                    <div class="opacity-box">
-                        <p>I partner with startups, organizations and companies to build digital products
-                            that help clients overcome challenges and create lasting connections with
-                            millions of people every day.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8 right-box">
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">SENIOR APPLICATION DEVELOPER</h4>
-                            <p class="about-info">CENSUS INDIA (via CMS Computers pvt. ltd.)</p>
-                            <p>June 2026 - Present</p>
-                            <div class="opacity-box">
-                                <p>Developed, bug-fixing and maintained CRS web app built on Angular and nodejs.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">TECHNICAL LEAD / SENIOR DEVELOPER</h4>
-                            <p class="about-info">GAIL INDIA (via INFONEO )</p>
-                            <p>November 2024 - December 2025</p>
-                            <div class="opacity-box">
-                                <p>Lead the front-end team in building scalable, high-performance Angular applications, ensuring code quality and best practices.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">GAME DEVELOPMENT EXPERT</h4>
-                            <p class="about-info">INGENUITY GAMING</p>
-                            <p>November 2022 - September 2023</p>
-                            <div class="opacity-box">
-                                <p>Designed and developed Javascript and Canvas Based Games and Applications.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">SENIOR SOFTWARE DEVELOPER</h4>
-                            <p class="about-info">GCUBE PVT LTD</p>
-                            <p>October 2019 - October 2022</p>
-                            <div class="opacity-box">
-                                <p>Development and maintenance of framework designed for SCORM Courses. Development and maintenance of Company’s Internal Online Applications.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">SENIOR SOFTWARE DEVELOPER</h4>
-                            <p class="about-info"> AAA ONLINE SERVICES</p>
-                            <p>August 2016 - October 2019</p>
-                            <div class="opacity-box">
-                                <p>Discuss and generate Project Requirement Document (SRS).
-                                ▪ Structuring the Software Architecture.
-                                ▪ Coordinating with the development team and contributing.
-                                ▪ Designed and developed end-to-end websites for various clients using PHP based frameworks, including Wordpress & Codeingiter3.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">SOFTWARE DEVELOPER</h4>
-                            <p class="about-info">BIG INDIAN WEDDING PVT LTD</p>
-                            <p>August 2015 - July 2016</p>
-                            <div class="opacity-box">
-                                <p>Designed and developed modules based on the requirements.
-▪ Maintained and modified the existing web portal.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">SOFTWARE DEVELOPER</h4>
-                            <p class="about-info"> G-MAX MEDIA & IT SOLUTIONS PVT. LTD</p>
-                            <p>January 2014 - August 2015</p>
-                            <div class="opacity-box">
-                                <p> Interacted with clients, gather requirements, design sites.
-▪ Worked in a team of skilled developers to deliver quality project with required timeframe.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
 
-<section id="education" class="section">
-    <div class="container">
-        <div class="row wave-bg">
-            <div class="zigzag wow slideInLeft">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="col-md-4 wow slideInLeft">
-                <div class="section-sidebar">
-                    <h2><span class="point">Education</span></h2>
-                    <div class="opacity-box">
-                        <p>All my life I have been driven by my strong belief that education
-                            is important. I try to learn something new every single day.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8 right-box">
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="about-row">
-                            <h4 class="about-tittle">Bachelor in Engineering</h4>
-                            <p class="about-info"> Dr. Bhim Rao Ambedkar University</p>
-                            <p>2006-2010</p>
-                            <div class="opacity-box">
-                                <p>BE in Computer Science. Outstanding Academic Achievement Award.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
 
-<section id="portfolio" class="section section-small-padding">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title wow slideInLeft">
-                    <h2><span class="point">Portfolio</span></h2>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="portfolio-sort wow slideInLeft">
-                    <ul class="list-inline">
-                        <li class="colored-link" data-mixitup-control data-filter="all">All projects</li>
-                        <li class="colored-link" data-mixitup-control data-filter=".websites">Websites</li>
-                        <li class="colored-link" data-mixitup-control data-filter=".mobile">Mobile Apps</li>
-                        <li class="colored-link" data-mixitup-control data-filter=".others">Others</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="portfolio">
-                    <div class="row">
-                        <div class="col-md-3 col-sm-6 col-xs-6 mix websites wow flipInX">
-                            <a data-toggle="modal" data-target="#portfolio-modal" data-name="180nutri" title="Shop web app 180Nutrition" href="#" class="portfolio-box">
-                                <div class="portfolio-img">
-                                    <img src="media/portfolio-images/180nutri_preview.png" alt="">
-                                </div>
-                                <div class="portfolio-name">
-                                    <span>180 Nutrition</span>
-                                </div>
-                                <div class="portfolio-date">
-                                    <span>April, 2017</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-3 col-sm-6 col-xs-6 mix others wow flipInX">
-                            <a data-toggle="modal" data-target="#portfolio-modal" data-name="wp_plugin_1" title="WP Plugin" href="#" class="portfolio-box">
-                                <div class="portfolio-img">
-                                    <img src="media/portfolio-images/wp_plugin_1_preview.png" alt="">
-                                </div>
-                                <div class="portfolio-name">
-                                    <span>Better REST_APIs for Mobile Apps</span>
-                                </div>
-                                <div class="portfolio-date">
-                                    <span>April, 2017</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            htmlElement.classList.remove('dark');
+            htmlElement.classList.add('light');
+            themeIcon.className = 'mdi mdi-weather-night';
+        }
 
-<section id="feedback" class="section">
-    <div class="container">
-        <div class="row wave-bg">
-            <div class="zigzag wow slideInLeft">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="col-md-4 wow slideInLeft">
-                <div class="section-sidebar">
-                    <h2><span class="point">Feedback</span></h2>
-                    <div class="opacity-box">
-                        <p>Take a look at the reviews of my customers and ensure the quality of my services.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8 right-box">
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="feedback-block">
-                            <img class="feedback-image" src="media/feedback-images/feedback-1.jpg" alt="">
-                            <h4 class="about-tittle">Richen Yadav</h4>
-                            <p class="about-info">Team Lead @ Carelon Global Solutions</p>
-                            <div class="opacity-box">
-                                <p>"Great understanding of system on which he works, technical geek, take deep dive into solutions basically he knows about how, why of the system. When working to a firm but realistic deadline, Danny always completes tasks to a
-                                   high standard. Care and accuracy is obvious even when put under pressure of time.
-                                   Prepared to work all the extra hours it takes to meet the deadline."</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <hr>
-                <div class="row wow zoomIn">
-                    <div class="col-md-12">
-                        <div class="feedback-block">
-                            <img class="feedback-image" src="media/feedback-images/feedback-2.jpg" alt="">
-                            <h4 class="about-tittle">Anurag Atri</h4>
-                            <p class="about-info">Project Manager @ Gmax Media</p>
-                            <div class="opacity-box">
-                                <p>“He will always try to do what is required, even if it means performing tasks that
-                                  are not in the job description or if required to do extra work unexpectedly. However,
-                                  may sometimes complain about the extra load. Aiming for a top job in the organization.
-                                  He sets very high standards, aware that this will bring attention and promotion.”</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                themeIcon.className = 'mdi mdi-weather-night';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                themeIcon.className = 'mdi mdi-weather-sunny';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
 
-<section id="contact" class="section">
-    <div class="container">
-        <div class="row wave-bg">
-            <div class="zigzag wow slideInLeft">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 105 20" xml:space="preserve">
-                    <g>
-                        <rect class="st0" width="105" height="20"/>
-                        <g>
-                            <polyline class="st1" points="2.5,5 16.8,15 31.1,5 45.3,15 59.6,5 73.9,15 88.2,5 102.5,15   "/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="col-md-4 wow slideInLeft">
-                <div class="section-sidebar">
-                    <h2><span class="point">Contact</span></h2>
-                    <div class="opacity-box">
-                        <p>Are you working on something great? I would love to help make it
-                            happen! Drop me a letter and start your project right now! Just do it.</p>
-                    </div>
-                </div>
-            </div>
-            <form action="#" class="wow slideInRight js-footer-form">
-                <div class="form-wrapper">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <input class="form-field js-field-name" type="text" placeholder="Name" required>
-                            <span class="form-validation"></span>
-                            <span class="form-invalid-icon"><i class="mdi mdi-close" aria-hidden="true"></i></span>
-                        </div>
+        // IntersectionObserver Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-                        <div class="form-group">
-                            <input class="form-field js-field-email" type="email" placeholder="E-mail" required>
-                            <span class="form-validation"></span>
-                            <span class="form-invalid-icon"><i class="mdi mdi-close" aria-hidden="true"></i></span>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="form-group">
-                            <textarea class="form-field js-field-message" placeholder="Message" required></textarea>
-                            <span class="form-validation"></span>
-                        </div>
-                        <div class="submit-holder">
-                            <input class="site-btn" type="submit" value="Send message">
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</section>
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
 
-<footer class="footer text-center">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 wow zoomIn">
-                <div class="copyright">
-                    <p></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
 
-<!-- Portfolio modal -->
-<div class="modal fade" id="portfolio-modal" tabindex="-1" role="dialog" aria-labelledby="portfolio-modal">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content" >
-            <div class="modal-body" data-name="180nutri">
-                <div class="modal-title">
-                    <h1><span class="point">Ecommerce Website for 180Nutrition Australia</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>100% natural nutritional supplement manufacturer & distributor Australia wide. 180 Natural Protein Superfood is the most complete and pure high protein supplement on the market today. Made with natural ingredients that have been carefully selected in consultation with leading Naturopaths, Nutritionists and International Health and Fitness experts. Not an industrial chemist in sight!.</p>
-                </div>
-                <div class="about-me-info">
-                    <p>
-                        <span class="span-title">Stack</span>
-                        <span>Wordpress, HTML, CSS, Bootstrap, Javascript</span>
-                    </p>
-                    <p>
-                        <span class="span-title">Date</span>
-                        <span>April, 2017</span>
-                    </p>
-                </div>
-                <div class="modal-images">
-                    <img src="media/portfolio-images/180nutri_full.png" alt="">
-                    <!-- <img src="media/modal-images/modal-image-2.jpg" alt=""> -->
-                </div>
-                <div class="about-btns">
-                    <a href="https://180nutrition.com.au/" target="_blank" class="site-btn">Visit Website</a>
-                    <a href="#" class="site-btn gray-btn" data-dismiss="modal">Back to cv</a>
-                </div>
-            </div>
-            <div class="modal-body" data-name="wp_plugin_1">
-                <div class="modal-title">
-                    <h1><span class="point">Better REST_APIs for Mobile Apps</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>A Simple Rest Api plugin for wordpress build to take mobile app developer's woes away.</p>
-                </div>
-                <div class="about-me-info">
-                    <p>
-                        <span class="span-title">Stack</span>
-                        <span>Wordpress, PHP</span>
-                    </p>
-                    <p>
-                        <span class="span-title">Date</span>
-                        <span>March, 2016</span>
-                    </p>
-                </div>
-                <div class="modal-images">
-                    <img src="media/portfolio-images/wp_plugin_1_full.png" alt="">
-                    <!-- <img src="media/modal-images/modal-image-2.jpg" alt=""> -->
-                </div>
-                <div class="about-btns">
-                    <a href="https://wordpress.com/plugins/better-rest-apis-for-mobile-apps-by-sapricami" target="_blank" class="site-btn">Visit Website</a>
-                    <a href="#" class="site-btn gray-btn" data-dismiss="modal">Back to cv</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Portfolio modal -->
+        // Copy Email / Phone Toast Micro-interaction
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
 
-<!-- Contact me modal -->
-<div class="modal fade" id="contact-modal" tabindex="-1" role="dialog" aria-labelledby="portfolio-modal">
-    <div class="modal-dialog modal-center" role="document">
-        <div class="modal-content" >
-            <div class="modal-body">
-                <div class="modal-title">
-                    <h1><span class="point">Let’s work together</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>Are you working on something great? I would love to help make it happen!
-                        Drop me a letter and start your project right now! Just do it.</p>
-                </div>
-                <div class="modal-form">
-                    <form action="#" class="js-modal-form">
-                        <div class="row form-wrapper">
-                            <div class="col-lg-5 col-md-5">
-                                <div class="form-group">
-                                    <input class="form-field js-field-name" type="text" placeholder="Name" required>
-                                    <span class="form-validation"></span>
-                                    <span class="form-invalid-icon"><i class="mdi mdi-close" aria-hidden="true"></i></span>
-                                </div>
-                                <div class="form-group">
-                                    <input class="form-field js-field-email" type="email" placeholder="E-mail" required>
-                                    <span class="form-validation"></span>
-                                    <span class="form-invalid-icon"><i class="mdi mdi-close" aria-hidden="true"></i></span>
-                                </div>
-                            </div>
-                            <div class="col-lg-7 col-md-7">
-                                <div class="form-group">
-                                    <textarea class="form-field js-field-message" placeholder="Message" required></textarea>
-                                    <span class="form-validation"></span>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="submit-holder">
-                                    <input class="site-btn js-submit-contact" type="submit" value="Send message">
-                                    <a href="#" class="site-btn gray-btn" data-dismiss="modal">Back to cv</a>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Contact me modal -->
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
 
-<!-- Thank you modal -->
-<div class="modal fade" id="thanks-modal" tabindex="-1" role="dialog" aria-labelledby="thanks-modal">
-    <div class="modal-dialog modal-center" role="document">
-        <div class="modal-content" >
-            <div class="modal-body">
-                <div class="modal-title">
-                    <h1><span class="point">Your message has been sent</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>Thank you for your interest in my work. I’ll contact you just in a few
-                        days. Stay tuned and see you soon, friend!</p>
-                </div>
-                <a href="#" class="site-btn" data-dismiss="modal">Back to cv</a>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Thank you modal -->
-
-<!-- Error message modal -->
-<div class="modal fade" id="error-modal" tabindex="-1" role="dialog" aria-labelledby="error-modal">
-    <div class="modal-dialog modal-center" role="document">
-        <div class="modal-content" >
-            <div class="modal-body">
-                <div class="modal-title">
-                    <h1><span class="point">Ooops!</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>Something go wrong!</p>
-                </div>
-                <a href="#" class="site-btn" data-dismiss="modal">Try again</a>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Error message modal -->
-
-
-<!-- Thank you modal -->
-<div class="modal fade" id="gamified-modal" tabindex="-1" role="dialog" aria-labelledby="gamified-modal">
-    <div class="modal-dialog modal-center" role="document">
-        <div class="modal-content" >
-            <div class="modal-body">
-                <div class="modal-title">
-                    <h1><span class="point">Gamified Resume?</span></h1>
-                </div>
-                <div class="modal-description">
-                    <p>Hi, I also building an gamified resume for myself. Care to check it out? </p>
-                    <p style="color: red;">Under Construction</p>
-                </div>
-                <a href="https://ankursinghagra.github.io/gamified_resume/" target="_blank" class="site-btn" >Go to Gamified Version</a>
-                <a href="#" class="site-btn" data-dismiss="modal">Back to cv</a>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Thank you modal -->
-
-
-<script src="js/jquery-2.2.3.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-
-<script src="js/jquery.placeholder.min.js"></script>
-
-<!--Mix It Up-->
-<script src="assets/mixitup-v3/dist/mixitup.min.js"></script>
-
-<!--THEME-->
-<script src="js/wow.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js" integrity="sha512-3j3VU6WC5rPQB4Ld1jnLV7Kd5xr+cq9avvhwqzbH/taCRNURoeEpoPBK9pDyeukwSxwRPJ8fDgvYXd6SkaZ2TA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="js/theme.js"></script>
-
-<script>
-    $(function(){
-        setTimeout(() => { 
-            $('#gamified-modal').modal('show');
-        }, 2000);
-    });
-</script>
+        const emailLink = document.querySelector('a[href^="mailto:"]');
+        if (emailLink) {
+            emailLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigator.clipboard.writeText('ankursinghagra@gmail.com');
+                showToast('Email copied: ankursinghagra@gmail.com');
+            });
+        }
+    </script>
 </body>
-
 </html>
